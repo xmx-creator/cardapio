@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio de Fim de Ano · Anne Meireles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f9f0df;--bg2:#f1e2c8;--ink:#882924;--soft:#9a5a4f;--red:#882924;--red2:#a3342d;--gold:#882924}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 35%,#fdf7ec 0%,var(--bg) 50%,var(--bg2) 100%);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:relative;z-index:1;text-align:center;padding:18px 16px 6px}
+header h1{margin:0;font:400 clamp(24px,3.4vw,34px)/1.05 "Yeseva One",Georgia,serif;text-wrap:balance}
+header h1 span{color:#c4161c}
+header p{margin:4px 0 0;color:var(--soft);font-size:14px}
+header .addr{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(136,41,36,.3);padding-bottom:1px}
+header .addr:hover{border-color:var(--ink)}
+header .addr svg{width:16px;height:16px;flex:none}
+header .addr span{white-space:nowrap}header .addr .sep{font-style:normal}
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:8px 12px;overflow:hidden}
+.wrap{width:min(94vw,calc((100svh - 215px)*1.414));position:relative}
+.book{filter:drop-shadow(0 20px 34px rgba(110,40,30,.28))}
+.page{background:#fdfaf4}
+.page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.page.hard{background:#fbf6ec}
+.back{position:absolute;inset:0}.back>img{position:absolute;inset:0}
+.back .card{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);background:rgba(255,252,246,.94);border-radius:14px;padding:7% 6%;text-align:center;color:#2f3b2a;box-shadow:0 10px 30px rgba(80,40,20,.18)}
+.back .card b{display:block;font:400 clamp(20px,3.2vw,34px)/1.05 "Yeseva One",serif;color:var(--red)}
+.back .card small{display:block;letter-spacing:.06em;font-weight:600;font-size:clamp(9px,1.1vw,13px);margin:6px 0 12px}
+.back .card a{display:inline-block;background:#1f8f4e;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(11px,1.2vw,14px);padding:10px 14px;border-radius:999px;pointer-events:auto}
+.back .card p{margin:10px 0 0;font-size:clamp(9px,1.05vw,12px);line-height:1.4}
+.hint{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);background:rgba(136,41,36,.85);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.hint.off{opacity:0}
+.bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:26px 12px 18px}
+.bar button,.bar a{font:600 15px Montserrat,sans-serif;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid rgba(136,41,36,.3);border-radius:999px;height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none}
+.bar button:hover{background:#fff}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar .wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.bar .wa:hover{background:#24a75b}
+.count{min-width:110px;text-align:center;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px}
+.zoomer{position:relative;transform-origin:0 0;will-change:transform}
+.wrap{touch-action:none}
+.wrap.zoomed .zoomer{cursor:grab}.wrap.zoomed.drag .zoomer{cursor:grabbing}
+.unzoom{position:absolute;top:10px;right:10px;z-index:20;display:none;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 14px Montserrat,sans-serif;box-shadow:0 6px 18px rgba(90,30,20,.3);cursor:pointer}
+.unzoom:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main.is-zoomed .unzoom{display:inline-flex}
+@media(max-width:600px){header .addr{display:inline-block;font-size:13px;line-height:1.45;max-width:300px}header .addr svg{vertical-align:-3px;margin-right:4px}header .addr .sep{display:none}.wrap{width:min(92vw,calc((100svh - 255px)*.707))}.count{min-width:auto;font-size:13px}.bar{gap:6px;padding:30px 8px 16px}.bar button,.bar a{padding:0 10px}.bar .wa span{display:none}.hint{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <h1>Cardápio de <span>Fim de Ano</span></h1>
+  <p>Anne Meireles Patisserie · Café e Empório</p>
+  <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Get%C3%BAlio%20Vargas%2C%20221%2C%20Centro%2C%20S%C3%A3o%20Louren%C3%A7o%20-%20MG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Av. Getúlio Vargas, 221, Centro</span><i class="sep"> · </i> <span>São Lourenço/MG</span></a>
+</header>
+<main id="main">
+  <button class="unzoom" id="unzoom" aria-label="Voltar ao tamanho normal"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6L6 18"/></svg>Tamanho normal</button>
+  <div class="wrap">
+    <div class="loading" id="loading">Abrindo o cardápio…</div>
+    <div class="zoomer" id="zoomer">
+    <div class="book" id="book">
+      <div class="page hard" data-density="hard"><img src="pages/p1.jpg" alt="Capa: Cardápio de Fim de Ano, Anne Meireles Patisserie, Café e Empório"></div>
+      <div class="page"><img src="pages/p2.jpg" alt="Kits de Natal: Bom Dia Minas, Café das Montanhas e Tarde Doce na Serra"></div>
+      <div class="page"><img src="pages/p3.jpg" alt="Kits de Natal: Aperitivo da Serra e Mediterrâneo da Mantiqueira"></div>
+      <div class="page"><img src="pages/p4.jpg" alt="Pavês de Natal com fotos e preços"></div>
+      <div class="page"><img src="pages/p5.jpg" alt="Combos da Casa com preço especial"></div>
+      <div class="page"><img src="pages/p6.jpg" alt="Cafeteria e Confeitaria"></div>
+      <div class="page"><img src="pages/p7.jpg" alt="Harmonizações"></div>
+      <div class="page"><img src="pages/p8.jpg" alt="Empório: queijos"></div>
+      <div class="page"><img src="pages/p9.jpg" alt="Empório: doces, mel, geleias, temperos e lembranças de Minas"></div>
+      <div class="page"><img src="pages/p10.jpg" alt="Cachaças e Licores"></div>
+      <div class="page"><img src="pages/p11.jpg" alt="Informações: endereço, WhatsApp e formas de pagamento"></div>
+      <div class="page hard" data-density="hard">
+        <div class="back">
+          <img src="pages/p12.jpg" alt="">
+          <div class="card">
+            <b>Boas Festas!</b>
+            <small>ANNE MEIRELES PATISSERIE</small>
+            <a href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20fim%20de%20ano%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+            <p>(35) 98821-0900<br>Av. Getúlio Vargas, 221, Centro<br>São Lourenço/MG</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="hint" id="hint">Arraste a ponta da página para virar</div>
+  </div>
+</main>
+<nav class="bar" aria-label="Controles do cardápio">
+  <button id="prev" aria-label="Página anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="count" id="count" aria-live="polite">Capa</span>
+  <button id="next" aria-label="Próxima página"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="snd" aria-pressed="true" aria-label="Som de página"><svg class="i" viewBox="0 0 24 24" id="sndIcon"></svg></button>
+  <a class="wa" href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20fim%20de%20ano%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span>Pedir</span>
+  </a>
+</nav>
+<script src="pageflip.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const bookEl = $('book'), total = 12;
+  const pf = new St.PageFlip(bookEl, {
+    width: 500, height: 707, size: 'stretch',
+    minWidth: 240, maxWidth: 1000, minHeight: 340, maxHeight: 1414,
+    showCover: true, usePortrait: true, mobileScrollSupport: false,
+    maxShadowOpacity: .45, flippingTime: 800, drawShadow: true, swipeDistance: 15
+  });
+  pf.loadFromHTML(bookEl.querySelectorAll('.page'));
+  $('loading').remove();
+
+  const label = i => {
+    if (i === 0) return 'Capa';
+    if (i === total - 1) return innerWidth < 600 ? `${total} de ${total}` : 'Contracapa';
+    if (pf.getOrientation() === 'landscape' && i + 1 < total - 1) return `Páginas ${i + 1}–${i + 2}`;
+    return innerWidth < 600 ? `${i + 1} de ${total}` : `Página ${i + 1} de ${total}`;
+  };
+  const update = () => {
+    const i = pf.getCurrentPageIndex();
+    $('count').textContent = label(i);
+    $('prev').disabled = i === 0;
+    $('next').disabled = i >= total - 1;
+  };
+
+  /* som de papel: ruído filtrado gerado no navegador */
+  let soundOn = true, ctx = null;
+  try { soundOn = localStorage.getItem('cardapioSom') !== '0'; } catch (e) {}
+  const drawIcon = () => {
+    $('sndIcon').innerHTML = soundOn
+      ? '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'
+      : '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>';
+    $('snd').setAttribute('aria-pressed', String(soundOn));
+  };
+  drawIcon();
+  const swish = () => {
+    if (!soundOn) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const dur = .55, n = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let k = 0; k < n; k++) { const t = k / n; d[k] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) ** 1.5 * (1 - t * .5); }
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8;
+      f.frequency.setValueAtTime(900, ctx.currentTime); f.frequency.linearRampToValueAtTime(2600, ctx.currentTime + dur);
+      const g = ctx.createGain(); g.gain.value = .22;
+      src.connect(f).connect(g).connect(ctx.destination); src.start();
+    } catch (e) {}
+  };
+  $('snd').addEventListener('click', () => {
+    soundOn = !soundOn; drawIcon();
+    try { localStorage.setItem('cardapioSom', soundOn ? '1' : '0'); } catch (e) {}
+  });
+
+  const hideHint = () => $('hint').classList.add('off');
+  pf.on('flip', () => { update(); hideHint(); });
+  pf.on('changeOrientation', update);
+  pf.on('changeState', e => { if (e.data === 'flipping') swish(); });
+  setTimeout(hideHint, 7000);
+
+  $('prev').addEventListener('click', () => { resetZoom(); pf.flipPrev(); });
+  $('next').addEventListener('click', () => { resetZoom(); pf.flipNext(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { resetZoom(); pf.flipNext(); }
+    if (e.key === 'ArrowLeft') { resetZoom(); pf.flipPrev(); }
+    if (e.key === 'Escape') resetZoom();
+  });
+
+/* zoom de pinça (celular), roda do mouse (computador) e deslize sensível para virar */
+  const main = $('main'), zoomer = $('zoomer'), wrap = document.querySelector('.wrap');
+  const z = { s: 1, x: 0, y: 0 };
+  const MAXZ = 4;
+  const isZoomed = () => z.s > 1.001;
+  const apply = anim => {
+    zoomer.style.transition = anim ? 'transform .25s ease' : 'none';
+    zoomer.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`;
+    wrap.classList.toggle('zoomed', isZoomed());
+    main.classList.toggle('is-zoomed', isZoomed());
+    pf.getSettings().showPageCorners = !isZoomed();
+  };
+  const clampZ = () => {
+    if (z.s < 1.04) { z.s = 1; z.x = 0; z.y = 0; return; }
+    const w = wrap.getBoundingClientRect(), m = main.getBoundingClientRect();
+    const fit = (t, size, a, b) => size <= b - a ? a + (b - a - size) / 2 : Math.min(a, Math.max(b - size, t));
+    z.x = fit(z.x, w.width * z.s, m.left - w.left, m.right - w.left);
+    z.y = fit(z.y, w.height * z.s, m.top - w.top, m.bottom - w.top);
+  };
+  const zoomAt = (cx, cy, s, anim) => {
+    const w = wrap.getBoundingClientRect();
+    const px = cx - w.left, py = cy - w.top;
+    const ux = (px - z.x) / z.s, uy = (py - z.y) / z.s;
+    z.s = Math.min(MAXZ, Math.max(1, s));
+    z.x = px - ux * z.s; z.y = py - uy * z.s;
+    clampZ(); apply(anim);
+  };
+  const resetZoom = () => { if (isZoomed()) { z.s = 1; z.x = 0; z.y = 0; apply(true); } };
+  $('unzoom').addEventListener('click', resetZoom);
+  addEventListener('resize', resetZoom);
+  document.addEventListener('gesturestart', e => e.preventDefault());
+
+  const bookPos = (x, y) => { const r = bookEl.getBoundingClientRect(); return { x: x - r.left, y: y - r.top }; };
+  let tp = null, pinch = null, lastTouchEnd = 0, lastTap = null, tapTimer = 0;
+  const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  const mid = (a, b) => ({ x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 });
+  const endFold = (x, y, complete) => {
+    if (!tp || !tp.fold) return;
+    const r = bookEl.getBoundingClientRect();
+    /* passou do limite: leva a dobra até além da lombada para a página completar a virada */
+    const far = { x: tp.dir > 0 ? -r.width : r.width * 2, y: tp.sy + (y - tp.y0) };
+    if (complete) pf.userMove(far, true);
+    pf.userStop(complete ? far : bookPos(x, y));
+    tp.fold = false;
+  };
+
+  wrap.addEventListener('touchstart', e => {
+    e.stopPropagation();
+    if (e.touches.length >= 2) {
+      const [a, b] = e.touches;
+      if (tp) endFold(a.clientX, a.clientY, false);
+      tp = null; clearTimeout(tapTimer);
+      pinch = { d0: dist(a, b), s0: z.s };
+      const m = mid(a, b), w = wrap.getBoundingClientRect();
+      pinch.ux = (m.x - w.left - z.x) / z.s; pinch.uy = (m.y - w.top - z.y) / z.s;
+      return;
+    }
+    const t = e.touches[0];
+    tp = { x0: t.clientX, y0: t.clientY, t0: Date.now(), moved: false, fold: false, px: z.x, py: z.y, link: !!e.target.closest('a') };
+  }, { capture: true, passive: true });
+
+  wrap.addEventListener('touchmove', e => {
+    e.stopPropagation(); if (e.cancelable) e.preventDefault();
+    if (pinch && e.touches.length >= 2) {
+      const [a, b] = e.touches, m = mid(a, b), w = wrap.getBoundingClientRect();
+      z.s = Math.min(MAXZ, Math.max(1, pinch.s0 * dist(a, b) / pinch.d0));
+      z.x = m.x - w.left - pinch.ux * z.s; z.y = m.y - w.top - pinch.uy * z.s;
+      if (z.s > 1.04) clampZ(); else { z.x = 0; z.y = 0; }
+      apply(false); return;
+    }
+    if (!tp) return;
+    const t = e.touches[0], dx = t.clientX - tp.x0, dy = t.clientY - tp.y0;
+    if (isZoomed()) { tp.moved = tp.moved || Math.hypot(dx, dy) > 6; z.x = tp.px + dx; z.y = tp.py + dy; clampZ(); apply(false); return; }
+    if (!tp.moved && Math.hypot(dx, dy) > 8) {
+      tp.moved = true;
+      if (Math.abs(dx) >= Math.abs(dy) * .6) {
+        /* a direção do dedo decide o lado: para a esquerda avança, para a direita volta */
+        const r = bookEl.getBoundingClientRect();
+        tp.dir = dx < 0 ? 1 : -1;
+        tp.sx = tp.dir > 0 ? r.width - 6 : 6;
+        tp.sy = Math.min(r.height - 6, Math.max(6, tp.y0 - r.top));
+        pf.startUserTouch({ x: tp.sx, y: tp.sy });
+        tp.fold = true;
+      }
+    }
+    if (tp.fold) pf.userMove({ x: tp.sx + dx, y: tp.sy + dy }, true);
+  }, { capture: true, passive: false });
+
+  const touchEnd = e => {
+    e.stopPropagation(); lastTouchEnd = Date.now();
+    if (pinch) {
+      if (e.touches.length < 2) {
+        pinch = null;
+        if (z.s < 1.04) resetZoom(); else { clampZ(); apply(true); }
+        if (e.touches.length === 1) { const t = e.touches[0]; tp = { x0: t.clientX, y0: t.clientY, moved: true, fold: false, px: z.x, py: z.y }; }
+      }
+      return;
+    }
+    if (!tp) return;
+    const t = e.changedTouches[0], dx = t.clientX - tp.x0, dy = t.clientY - tp.y0;
+    if (tp.fold) {
+      const intent = Math.abs(dx) >= 18 && Math.sign(dx) === -tp.dir;
+      endFold(t.clientX, t.clientY, intent);
+    } else if (!tp.moved && !tp.link) {
+      /* toque duplo amplia ou volta; toque simples na borda vira a página */
+      const now = Date.now(), x = t.clientX, y = t.clientY;
+      if (lastTap && now - lastTap.t < 400 && Math.hypot(x - lastTap.x, y - lastTap.y) < 40) {
+        clearTimeout(tapTimer); lastTap = null;
+        isZoomed() ? resetZoom() : zoomAt(x, y, 2.5, true);
+      } else {
+        lastTap = { t: now, x, y };
+        if (!isZoomed()) tapTimer = setTimeout(() => {
+          const r = bookEl.getBoundingClientRect(), f = (x - r.left) / r.width;
+          if (f > .7) pf.flipNext(); else if (f < .3) pf.flipPrev();
+        }, 400);
+      }
+    }
+    tp = null;
+  };
+  wrap.addEventListener('touchend', touchEnd, { capture: true });
+  wrap.addEventListener('touchcancel', touchEnd, { capture: true });
+
+  /* computador: roda do mouse amplia no ponto do cursor; ampliado, arrasta para mover */
+  let mp = null;
+  wrap.addEventListener('mousedown', e => {
+    if (Date.now() - lastTouchEnd < 800) { e.stopPropagation(); e.preventDefault(); return; }
+    if (!isZoomed() || e.button !== 0) return;
+    e.stopPropagation(); e.preventDefault();
+    mp = { x0: e.clientX, y0: e.clientY, px: z.x, py: z.y }; wrap.classList.add('drag');
+  }, true);
+  addEventListener('mousemove', e => {
+    if (!mp) return;
+    z.x = mp.px + e.clientX - mp.x0; z.y = mp.py + e.clientY - mp.y0; clampZ(); apply(false);
+  });
+  addEventListener('mouseup', () => { mp = null; wrap.classList.remove('drag'); });
+  wrap.addEventListener('wheel', e => {
+    e.preventDefault();
+    const k = Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0025));
+    zoomAt(e.clientX, e.clientY, z.s * k, false);
+  }, { passive: false });
+  wrap.addEventListener('dblclick', e => { if (Date.now() - lastTouchEnd > 800 && isZoomed()) resetZoom(); });
+
+  const touchDevice = matchMedia('(hover: none)').matches;
+  $('hint').textContent = touchDevice ? 'Deslize para virar · dois dedos para ampliar' : 'Arraste a página para virar · role o mouse para ampliar';
+  /* links dentro das páginas continuam clicáveis */
+  bookEl.addEventListener('click', e => { const a = e.target.closest('a'); if (a) e.stopPropagation(); }, true);
+  update();
+
+  /* neve */
+  const cv = $('snow'), c2 = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [];
+  const size = () => {
+    W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio;
+    const count = Math.min(140, Math.round(innerWidth / 9));
+    flakes = Array.from({ length: count }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2.2 + .6) * devicePixelRatio, s: Math.random() * .6 + .25, w: Math.random() * Math.PI * 2 }));
+  };
+  const snowObs = new ResizeObserver(size); snowObs.observe(document.body);
+  const tick = () => {
+    c2.clearRect(0, 0, W, H); c2.fillStyle = 'rgba(136,41,36,.22)';
+    for (const f of flakes) {
+      f.y += f.s * devicePixelRatio; f.w += .01; f.x += Math.sin(f.w) * .4 * devicePixelRatio;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      c2.beginPath(); c2.arc(f.x, f.y, f.r, 0, 7); c2.fill();
+    }
+    requestAnimationFrame(tick);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { size(); tick(); }
+}
+</script>
+</body>
+</html>
