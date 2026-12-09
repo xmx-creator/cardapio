@@ -28,6 +28,8 @@ main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-
 .page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .page.hard{background:#fbf6ec}
 .back{position:absolute;inset:0}.back>img{position:absolute;inset:0}
+.back .wa-hot{position:absolute;border-radius:999px;pointer-events:auto}
+.back .wa-hot:focus-visible{outline:3px solid #1f8f4e;outline-offset:3px}
 .back .card{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);background:rgba(255,252,246,.94);border-radius:14px;padding:7% 6%;text-align:center;color:#2f3b2a;box-shadow:0 10px 30px rgba(80,40,20,.18)}
 .back .card b{display:block;font:400 clamp(20px,3.2vw,34px)/1.05 "Yeseva One",serif;color:var(--red)}
 .back .card small{display:block;letter-spacing:.06em;font-weight:600;font-size:clamp(9px,1.1vw,13px);margin:6px 0 12px}
@@ -69,25 +71,18 @@ main.is-zoomed .unzoom{display:inline-flex}
     <div class="zoomer" id="zoomer">
     <div class="book" id="book">
       <div class="page hard" data-density="hard"><img src="pages/p1.jpg" alt="Capa: Cardápio de Fim de Ano, Anne Meireles Patisserie, Café e Empório"></div>
-      <div class="page"><img src="pages/p2.jpg" alt="Kits de Natal: Bom Dia Minas, Café das Montanhas e Tarde Doce na Serra"></div>
+      <div class="page"><img src="pages/p2.jpg" alt="Kits de Natal: Bom Dia Minas, Café das Montanhas e Doçura da Mantiqueira"></div>
       <div class="page"><img src="pages/p3.jpg" alt="Kits de Natal: Aperitivo da Serra e Mediterrâneo da Mantiqueira"></div>
       <div class="page"><img src="pages/p4.jpg" alt="Pavês de Natal com fotos e preços"></div>
       <div class="page"><img src="pages/p5.jpg" alt="Combos da Casa com preço especial"></div>
       <div class="page"><img src="pages/p6.jpg" alt="Cafeteria e Confeitaria"></div>
       <div class="page"><img src="pages/p7.jpg" alt="Harmonizações"></div>
       <div class="page"><img src="pages/p8.jpg" alt="Empório: queijos"></div>
-      <div class="page"><img src="pages/p9.jpg" alt="Empório: doces, mel, geleias, temperos e lembranças de Minas"></div>
-      <div class="page"><img src="pages/p10.jpg" alt="Cachaças e Licores"></div>
-      <div class="page"><img src="pages/p11.jpg" alt="Informações: endereço, WhatsApp e formas de pagamento"></div>
+      <div class="page"><img src="pages/p9.jpg" alt="Empório: doces, mel, geleias, temperos, lembranças de Minas e licores"></div>
       <div class="page hard" data-density="hard">
         <div class="back">
-          <img src="pages/p12.jpg" alt="">
-          <div class="card">
-            <b>Boas Festas!</b>
-            <small>ANNE MEIRELES PATISSERIE</small>
-            <a href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20fim%20de%20ano%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-            <p>(35) 98821-0900<br>Av. Getúlio Vargas, 221, Centro<br>São Lourenço/MG</p>
-          </div>
+          <img src="pages/p10.jpg" alt="Contracapa: Boas Festas, WhatsApp (35) 98821-0900, endereço Av. Getúlio Vargas, 221, Centro, São Lourenço/MG, pagamento em dinheiro, pix e cartão">
+          <a class="wa-hot" href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20fim%20de%20ano%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp" style="left:28.33%;top:35.8%;width:43.33%;height:5.4%"></a>
         </div>
       </div>
     </div>
@@ -109,7 +104,7 @@ main.is-zoomed .unzoom{display:inline-flex}
 <script>
 {
   const $ = id => document.getElementById(id);
-  const bookEl = $('book'), total = 12;
+  const bookEl = $('book'), total = 10;
   const pf = new St.PageFlip(bookEl, {
     width: 500, height: 707, size: 'stretch',
     minWidth: 240, maxWidth: 1000, minHeight: 340, maxHeight: 1414,
